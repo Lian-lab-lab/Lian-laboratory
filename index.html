@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>LIAN Diagnostic Laboratory | Accurate Results. Better Health.</title>
+    <title>LIAN Diagnostic Laboratory</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,17 +42,13 @@
             --navy: #153440;
             --text: #647780;
             --light: #f2f9fa;
-            --white: #ffffff;
             --border: #e4edef;
+            --white: #ffffff;
         }
 
         a {
             text-decoration: none;
             color: inherit;
-        }
-
-        button, input, textarea, select {
-            font: inherit;
         }
 
         .container {
@@ -62,7 +58,7 @@
         }
 
         .section {
-            padding: 100px 0;
+            padding: 90px 0;
         }
 
         .section-label {
@@ -147,7 +143,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 28px;
             list-style: none;
         }
 
@@ -195,7 +191,7 @@
             border-color: var(--primary);
         }
 
-        /* CSS-only mobile dropdown menu */
+        /* CSS-only mobile navigation */
 
         .mobile-menu {
             display: none;
@@ -243,7 +239,7 @@
             background:
                 radial-gradient(circle at 85% 30%, #d9f2f0 0, transparent 28%),
                 linear-gradient(120deg, #f3fafb, #ffffff);
-            padding: 95px 0 100px;
+            padding: 90px 0 100px;
             overflow: hidden;
         }
 
@@ -302,56 +298,17 @@
             font-size: 13px;
         }
 
-        .check-icon {
+        .hero-note span {
             color: var(--primary);
             font-size: 20px;
         }
 
-        .hero-image {
-            position: relative;
-        }
-
         .hero-image img {
             width: 100%;
-            height: 470px;
+            height: 450px;
             object-fit: cover;
             border-radius: 22px;
             box-shadow: 0 25px 60px rgba(20,60,70,0.14);
-        }
-
-        .floating-card {
-            position: absolute;
-            bottom: 25px;
-            left: -30px;
-            background: white;
-            padding: 19px 23px;
-            border-radius: 14px;
-            box-shadow: 0 12px 35px rgba(20,50,60,0.12);
-            display: flex;
-            align-items: center;
-            gap: 13px;
-        }
-
-        .floating-icon {
-            background: #e1f5f2;
-            color: var(--primary);
-            width: 45px;
-            height: 45px;
-            display: grid;
-            place-items: center;
-            border-radius: 10px;
-            font-size: 22px;
-        }
-
-        .floating-card strong {
-            display: block;
-            font-size: 14px;
-            color: var(--navy);
-        }
-
-        .floating-card small {
-            color: var(--text);
-            font-size: 12px;
         }
 
         /* =========================
@@ -384,7 +341,6 @@
 
         .highlight-item strong {
             font-size: 14px;
-            font-weight: 600;
         }
 
         /* =========================
@@ -395,7 +351,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             align-items: center;
-            gap: 75px;
+            gap: 70px;
         }
 
         .about-image img {
@@ -429,77 +385,101 @@
         }
 
         /* =========================
-           6. LABORATORY SERVICES
+           6. TESTS AND PRICES
         ========================= */
 
-        .services {
+        .tests {
             background: var(--light);
         }
 
-        .services-heading {
+        .tests-heading {
             text-align: center;
             margin-bottom: 50px;
         }
 
-        .services-heading .section-description {
+        .tests-heading .section-description {
             margin-left: auto;
             margin-right: auto;
         }
 
-        .services-grid {
+        .test-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 22px;
         }
 
-        .service-card {
+        .test-card {
             background: white;
-            border: 1px solid #e8f0f1;
-            border-radius: 15px;
-            padding: 32px;
+            border: 1px solid #e5eeee;
+            border-radius: 16px;
+            padding: 30px;
             transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .service-card:hover {
+        .test-card:hover {
             transform: translateY(-8px);
+            border-color: #a8d9d6;
             box-shadow: 0 15px 35px rgba(15,70,80,0.09);
-            border-color: #b7dedd;
         }
 
-        .service-icon {
+        .test-icon {
             width: 55px;
             height: 55px;
             display: grid;
             place-items: center;
             border-radius: 13px;
             background: #e5f5f3;
-            color: var(--primary);
             font-size: 26px;
-            margin-bottom: 23px;
+            margin-bottom: 22px;
         }
 
-        .service-card h3 {
+        .test-card h3 {
             font-family: 'Manrope', sans-serif;
-            font-size: 19px;
-            margin-bottom: 12px;
+            font-size: 20px;
             color: var(--navy);
+            margin-bottom: 10px;
         }
 
-        .service-card p {
+        .test-card p {
             font-size: 14px;
+            color: var(--text);
+            min-height: 48px;
+        }
+
+        .test-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            margin-top: 22px;
+            padding-top: 18px;
+        }
+
+        .price-label {
+            font-size: 12px;
             color: var(--text);
         }
 
-        .service-link {
-            display: inline-block;
-            margin-top: 22px;
+        .price {
+            font-family: 'Manrope', sans-serif;
             color: var(--primary);
-            font-size: 13px;
-            font-weight: 700;
+            font-size: 25px;
+            font-weight: 800;
         }
 
-        .service-link:hover {
-            color: var(--primary-dark);
+        .test-card .btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+        }
+
+        .price-note {
+            text-align: center;
+            color: var(--text);
+            font-size: 12px;
+            margin-top: 28px;
         }
 
         /* =========================
@@ -591,7 +571,7 @@
         .contact-grid {
             display: grid;
             grid-template-columns: 0.8fr 1.2fr;
-            gap: 70px;
+            gap: 65px;
             align-items: start;
         }
 
@@ -606,12 +586,15 @@
             margin-bottom: 25px;
         }
 
-        .contact-item .service-icon {
+        .contact-icon {
             flex-shrink: 0;
             width: 45px;
             height: 45px;
+            display: grid;
+            place-items: center;
+            background: #e5f5f3;
+            border-radius: 12px;
             font-size: 20px;
-            margin: 0;
         }
 
         .contact-item h3 {
@@ -684,7 +667,7 @@
         }
 
         .form-group textarea {
-            height: 110px;
+            height: 100px;
             resize: vertical;
         }
 
@@ -740,10 +723,10 @@
             }
 
             .hero-image img {
-                height: 400px;
+                height: 380px;
             }
 
-            .services-grid {
+            .test-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
 
@@ -782,7 +765,7 @@
 
             .hero-content {
                 grid-template-columns: 1fr;
-                gap: 45px;
+                gap: 40px;
             }
 
             .hero h1 {
@@ -794,12 +777,7 @@
             }
 
             .hero-image img {
-                height: 350px;
-            }
-
-            .floating-card {
-                left: 12px;
-                bottom: 15px;
+                height: 330px;
             }
 
             .highlight-grid {
@@ -823,10 +801,10 @@
 
             .about-image img,
             .benefits-image img {
-                height: 320px;
+                height: 310px;
             }
 
-            .services-grid {
+            .test-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -859,15 +837,15 @@
             }
 
             .hero-image img {
-                height: 290px;
+                height: 280px;
             }
 
-            .service-card {
-                padding: 25px;
+            .test-card {
+                padding: 24px;
             }
         }
 
-        /* Accessibility: reduced motion support */
+        /* Reduced motion accessibility */
 
         @media (prefers-reduced-motion: reduce) {
             html {
@@ -902,20 +880,20 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About Us</a></li>
-                <li><a href="#services">Our Tests</a></li>
+                <li><a href="#tests">Our Tests</a></li>
                 <li><a href="#benefits">Why LIAN</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <a href="#contact" class="btn">Book a Test ↗</a>
+            <a href="#tests" class="btn">View Test Prices ↗</a>
 
-            <!-- CSS-only mobile dropdown menu -->
+            <!-- Mobile dropdown navigation -->
             <details class="mobile-menu">
                 <summary aria-label="Open navigation menu">☰</summary>
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Our Tests</a></li>
+                    <li><a href="#tests">Our Tests</a></li>
                     <li><a href="#benefits">Why LIAN</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -933,7 +911,7 @@
 
         <div class="container hero-content">
 
-            <div class="hero-info">
+            <div>
 
                 <div class="hero-badge">
                     ✦ YOUR HEALTH, OUR PRIORITY
@@ -952,37 +930,31 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#contact" class="btn">
-                        Book Your Test →
+
+                    <a href="#tests" class="btn">
+                        Explore Test Prices →
                     </a>
 
-                    <a href="#services" class="btn btn-outline">
-                        Explore Our Tests
+                    <a href="#about" class="btn btn-outline">
+                        About LIAN
                     </a>
+
                 </div>
 
                 <div class="hero-note">
-                    <span class="check-icon">✓</span>
+                    <span>✓</span>
                     Professional diagnostics. Patient-focused care.
                 </div>
 
             </div>
 
-            <!-- Hero laboratory image -->
+            <!-- Hero image -->
             <div class="hero-image">
 
                 <img
                     src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=85"
                     alt="Medical professional in a diagnostic laboratory"
                 >
-
-                <div class="floating-card">
-                    <div class="floating-icon">♧</div>
-                    <div>
-                        <strong>LIAN Laboratory</strong>
-                        <small>Professional Diagnostic Services</small>
-                    </div>
-                </div>
 
             </div>
 
@@ -1019,7 +991,7 @@
 
 
     <!-- =========================
-         ABOUT LIAN SECTION
+         ABOUT SECTION
     ========================== -->
 
     <section class="section" id="about">
@@ -1050,8 +1022,8 @@
                 </p>
 
                 <p>
-                    Our laboratory provides a range of diagnostic
-                    testing services using modern equipment and
+                    Our laboratory provides diagnostic testing
+                    services using modern equipment and
                     quality-focused laboratory processes.
                     We are committed to professional service,
                     accuracy, and patient care.
@@ -1075,116 +1047,165 @@
 
 
     <!-- =========================
-         LABORATORY TEST SERVICES
+         LABORATORY TESTS AND PRICES
     ========================== -->
 
-    <section class="section services" id="services">
+    <section class="section tests" id="tests">
 
         <div class="container">
 
-            <div class="services-heading">
+            <div class="tests-heading">
 
-                <span class="section-label">Our Services</span>
+                <span class="section-label">Our Laboratory Tests</span>
 
                 <h2 class="section-title">
-                    Laboratory Tests We Offer
+                    Tests & Prices
                 </h2>
 
                 <p class="section-description">
-                    Comprehensive diagnostic testing to support
-                    your health and well-being.
+                    Explore our available laboratory tests
+                    and their prices. Choose your test and
+                    contact us to arrange your visit.
                 </p>
 
             </div>
 
-            <div class="services-grid">
+            <div class="test-grid">
 
-                <!-- Blood Tests -->
-                <div class="service-card">
-                    <div class="service-icon">🩸</div>
-                    <h3>Blood Tests</h3>
+                <!-- TEST 1: CBC -->
+                <div class="test-card">
+
+                    <div class="test-icon">🩸</div>
+
+                    <h3>CBC</h3>
+
                     <p>
-                        Routine blood testing and blood analysis
-                        to support general health assessments.
+                        Complete Blood Count.
+                        Helps evaluate red cells, white cells,
+                        and platelets.
                     </p>
-                    <a href="#contact" class="service-link">
-                        Book this test →
+
+                    <div class="test-price">
+                        <span class="price-label">Test Price</span>
+                        <span class="price">֏ 3,000</span>
+                    </div>
+
+                    <a href="#contact" class="btn">
+                        Book This Test →
                     </a>
+
                 </div>
 
-                <!-- Biochemistry -->
-                <div class="service-card">
-                    <div class="service-icon">🔬</div>
-                    <h3>Biochemistry Tests</h3>
+
+                <!-- TEST 2: GLUCOSE -->
+                <div class="test-card">
+
+                    <div class="test-icon">🧪</div>
+
+                    <h3>Glucose</h3>
+
                     <p>
-                        Laboratory analysis to help assess organ
-                        function and metabolic health.
+                        Blood glucose test to measure
+                        sugar levels in the blood.
                     </p>
-                    <a href="#contact" class="service-link">
-                        Book this test →
+
+                    <div class="test-price">
+                        <span class="price-label">Test Price</span>
+                        <span class="price">֏ 1,500</span>
+                    </div>
+
+                    <a href="#contact" class="btn">
+                        Book This Test →
                     </a>
+
                 </div>
 
-                <!-- Hormones -->
-                <div class="service-card">
-                    <div class="service-icon">🧬</div>
-                    <h3>Hormone Tests</h3>
+
+                <!-- TEST 3: LIPID PROFILE -->
+                <div class="test-card">
+
+                    <div class="test-icon">💧</div>
+
+                    <h3>Lipid Profile</h3>
+
                     <p>
-                        Hormone testing to support the evaluation
-                        of different hormonal conditions.
+                        Measures cholesterol and triglyceride
+                        levels to support cardiovascular
+                        health assessment.
                     </p>
-                    <a href="#contact" class="service-link">
-                        Book this test →
+
+                    <div class="test-price">
+                        <span class="price-label">Test Price</span>
+                        <span class="price">֏ 5,000</span>
+                    </div>
+
+                    <a href="#contact" class="btn">
+                        Book This Test →
                     </a>
+
                 </div>
 
-                <!-- Microbiology -->
-                <div class="service-card">
-                    <div class="service-icon">🧫</div>
-                    <h3>Microbiology</h3>
+
+                <!-- TEST 4: SODIUM -->
+                <div class="test-card">
+
+                    <div class="test-icon">⚗️</div>
+
+                    <h3>Sodium (Na)</h3>
+
                     <p>
-                        Laboratory examination to help identify
-                        microorganisms in clinical samples.
+                        Measures sodium levels in the blood
+                        to help evaluate electrolyte balance.
                     </p>
-                    <a href="#contact" class="service-link">
-                        Book this test →
+
+                    <div class="test-price">
+                        <span class="price-label">Test Price</span>
+                        <span class="price">֏ 2,000</span>
+                    </div>
+
+                    <a href="#contact" class="btn">
+                        Book This Test →
                     </a>
+
                 </div>
 
-                <!-- Urine Analysis -->
-                <div class="service-card">
-                    <div class="service-icon">💧</div>
-                    <h3>Urine Analysis</h3>
-                    <p>
-                        Urine testing to support the assessment
-                        of urinary and general health.
-                    </p>
-                    <a href="#contact" class="service-link">
-                        Book this test →
-                    </a>
-                </div>
 
-                <!-- Health Checkups -->
-                <div class="service-card">
-                    <div class="service-icon">🩺</div>
-                    <h3>Health Checkups</h3>
+                <!-- TEST 5: POTASSIUM -->
+                <div class="test-card">
+
+                    <div class="test-icon">🔬</div>
+
+                    <h3>Potassium (K)</h3>
+
                     <p>
-                        Laboratory test packages designed to
-                        support routine health assessments.
+                        Measures potassium levels to support
+                        assessment of electrolyte balance.
                     </p>
-                    <a href="#contact" class="service-link">
-                        Book this test →
+
+                    <div class="test-price">
+                        <span class="price-label">Test Price</span>
+                        <span class="price">֏ 2,000</span>
+                    </div>
+
+                    <a href="#contact" class="btn">
+                        Book This Test →
                     </a>
+
                 </div>
 
             </div>
+
+            <p class="price-note">
+                Note: Prices shown are sample prices in AMD.
+                Please contact LIAN Laboratory to confirm actual prices.
+            </p>
 
         </div>
     </section>
 
 
     <!-- =========================
-         WHY CHOOSE LIAN SECTION
+         WHY CHOOSE LIAN
     ========================== -->
 
     <section class="section" id="benefits">
@@ -1200,7 +1221,7 @@
 
             </div>
 
-            <div class="benefits-content">
+            <div>
 
                 <span class="section-label">Why Choose LIAN</span>
 
@@ -1265,7 +1286,7 @@
 
 
     <!-- =========================
-         CALL TO ACTION SECTION
+         CALL TO ACTION
     ========================== -->
 
     <section class="cta-section">
@@ -1278,13 +1299,12 @@
             </h2>
 
             <p>
-                Need a laboratory test?
-                Contact LIAN Diagnostic Laboratory and
-                let our team help you with your testing needs.
+                Choose your laboratory test and contact our team
+                to arrange your visit.
             </p>
 
             <a href="#contact" class="btn">
-                Schedule Your Test →
+                Book Your Test →
             </a>
 
         </div>
@@ -1300,7 +1320,7 @@
 
         <div class="container contact-grid">
 
-            <div class="contact-info">
+            <div>
 
                 <span class="section-label">Get In Touch</span>
 
@@ -1309,16 +1329,15 @@
                 </h2>
 
                 <p class="section-description">
-                    Have questions about our laboratory tests
-                    or services? Contact our team. We will be
-                    happy to help.
+                    Have questions about our tests or prices?
+                    Contact our team. We will be happy to help.
                 </p>
 
                 <div class="contact-details">
 
                     <!-- Address -->
                     <div class="contact-item">
-                        <div class="service-icon">📍</div>
+                        <div class="contact-icon">📍</div>
                         <div>
                             <h3>Our Location</h3>
                             <p>Your Laboratory Address, Your City</p>
@@ -1327,18 +1346,18 @@
 
                     <!-- Phone -->
                     <div class="contact-item">
-                        <div class="service-icon">📞</div>
+                        <div class="contact-icon">📞</div>
                         <div>
                             <h3>Phone Number</h3>
-                            <a href="tel:+10000000000">
-                                +1 000 000 0000
+                            <a href="tel:+37400000000">
+                                +374 00 000 000
                             </a>
                         </div>
                     </div>
 
                     <!-- Email -->
                     <div class="contact-item">
-                        <div class="service-icon">✉</div>
+                        <div class="contact-icon">✉</div>
                         <div>
                             <h3>Email Address</h3>
                             <a href="mailto:info@lianlab.com">
@@ -1349,7 +1368,7 @@
 
                     <!-- Working Hours -->
                     <div class="contact-item">
-                        <div class="service-icon">◷</div>
+                        <div class="contact-icon">◷</div>
                         <div>
                             <h3>Working Hours</h3>
                             <p>Monday – Saturday: 08:00 – 18:00</p>
@@ -1361,7 +1380,7 @@
             </div>
 
 
-            <!-- Contact / Appointment Form -->
+            <!-- Appointment Request Form -->
             <div class="contact-form">
 
                 <h3>Request a Test Appointment</h3>
@@ -1410,15 +1429,13 @@
                     <div class="form-group">
                         <label for="test">Select a Test</label>
 
-                        <select id="test" name="Test">
+                        <select id="test" name="Test" required>
                             <option value="">Choose a test</option>
-                            <option>Blood Tests</option>
-                            <option>Biochemistry Tests</option>
-                            <option>Hormone Tests</option>
-                            <option>Microbiology</option>
-                            <option>Urine Analysis</option>
-                            <option>Health Checkups</option>
-                            <option>Other</option>
+                            <option>CBC</option>
+                            <option>Glucose</option>
+                            <option>Lipid Profile</option>
+                            <option>Sodium</option>
+                            <option>Potassium</option>
                         </select>
                     </div>
 
@@ -1427,7 +1444,7 @@
                         <textarea
                             id="message"
                             name="Message"
-                            placeholder="How can we help you?"
+                            placeholder="Write your message..."
                         ></textarea>
                     </div>
 
@@ -1459,11 +1476,11 @@
                 </a>
 
                 <p>
-                    Professional diagnostics. Better healthcare.
+                    Professional Diagnostics. Better Healthcare.
                 </p>
 
                 <p>
-                    Your health is our priority.
+                    Your Health Is Our Priority.
                 </p>
 
             </div>
