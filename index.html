@@ -5,14 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Lian Diagnostics | Diagnostic Laboratory</title>
+    <title>LIAN Diagnostic Laboratory | Accurate Results. Better Health.</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+
         /* =========================
            1. GLOBAL STYLES
         ========================= */
@@ -50,7 +51,7 @@
             color: inherit;
         }
 
-        button, input, textarea {
+        button, input, textarea, select {
             font: inherit;
         }
 
@@ -95,7 +96,7 @@
         ========================= */
 
         header {
-            background: rgba(255,255,255,0.96);
+            background: rgba(255,255,255,0.97);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
@@ -103,7 +104,7 @@
         }
 
         .navbar {
-            height: 82px;
+            min-height: 82px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -114,15 +115,15 @@
             align-items: center;
             gap: 10px;
             font-family: 'Manrope', sans-serif;
-            font-size: 23px;
+            font-size: 25px;
             font-weight: 800;
             color: var(--navy);
             letter-spacing: -1px;
         }
 
         .logo-icon {
-            width: 42px;
-            height: 42px;
+            width: 43px;
+            height: 43px;
             background: var(--primary);
             color: white;
             display: grid;
@@ -135,10 +136,18 @@
             color: var(--primary);
         }
 
+        .logo-subtitle {
+            display: block;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 30px;
             list-style: none;
         }
 
@@ -170,7 +179,6 @@
 
         .btn:hover {
             background: var(--primary-dark);
-            border-color: var(--primary-dark);
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(8,127,140,0.18);
         }
@@ -187,7 +195,8 @@
             border-color: var(--primary);
         }
 
-        /* CSS-only mobile navigation */
+        /* CSS-only mobile dropdown menu */
+
         .mobile-menu {
             display: none;
             position: relative;
@@ -208,7 +217,7 @@
             position: absolute;
             top: 45px;
             right: 0;
-            width: 210px;
+            width: 220px;
             padding: 18px;
             background: white;
             border: 1px solid var(--border);
@@ -298,8 +307,6 @@
             font-size: 20px;
         }
 
-        /* Hero visual / laboratory image */
-
         .hero-image {
             position: relative;
         }
@@ -348,7 +355,7 @@
         }
 
         /* =========================
-           4. TRUST / HIGHLIGHTS BAR
+           4. TRUST HIGHLIGHTS
         ========================= */
 
         .highlights {
@@ -391,10 +398,6 @@
             gap: 75px;
         }
 
-        .about-image {
-            position: relative;
-        }
-
         .about-image img {
             width: 100%;
             height: 420px;
@@ -426,7 +429,7 @@
         }
 
         /* =========================
-           6. SERVICES / FEATURES
+           6. LABORATORY SERVICES
         ========================= */
 
         .services {
@@ -500,7 +503,7 @@
         }
 
         /* =========================
-           7. WHY CHOOSE US
+           7. WHY CHOOSE LIAN
         ========================= */
 
         .benefits-grid {
@@ -579,7 +582,6 @@
 
         .cta-section .btn:hover {
             background: #eaf8f7;
-            transform: translateY(-3px);
         }
 
         /* =========================
@@ -689,7 +691,6 @@
         .contact-form button {
             width: 100%;
             cursor: pointer;
-            justify-content: center;
         }
 
         /* =========================
@@ -763,7 +764,7 @@
             }
 
             .navbar {
-                height: 72px;
+                min-height: 72px;
             }
 
             .nav-links,
@@ -866,7 +867,8 @@
             }
         }
 
-        /* Accessibility: respect reduced motion preferences */
+        /* Accessibility: reduced motion support */
+
         @media (prefers-reduced-motion: reduce) {
             html {
                 scroll-behavior: auto;
@@ -891,14 +893,17 @@
 
             <a href="#home" class="logo">
                 <div class="logo-icon">✚</div>
-                MedCare<span>Lab</span>
+                <div>
+                    LIAN<span>.</span>
+                    <small class="logo-subtitle">DIAGNOSTIC LABORATORY</small>
+                </div>
             </a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About Us</a></li>
                 <li><a href="#services">Our Tests</a></li>
-                <li><a href="#benefits">Why Choose Us</a></li>
+                <li><a href="#benefits">Why LIAN</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
@@ -911,7 +916,7 @@
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About Us</a></li>
                     <li><a href="#services">Our Tests</a></li>
-                    <li><a href="#benefits">Why Choose Us</a></li>
+                    <li><a href="#benefits">Why LIAN</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </details>
@@ -940,9 +945,10 @@
                 </h1>
 
                 <p class="hero-text">
-                    Your health deserves the best care.
-                    Get reliable diagnostic testing, professional
-                    laboratory services, and results you can trust.
+                    Welcome to LIAN Diagnostic Laboratory.
+                    We provide professional laboratory testing
+                    services with modern technology, quality-focused
+                    processes, and care you can trust.
                 </p>
 
                 <div class="hero-buttons">
@@ -957,24 +963,24 @@
 
                 <div class="hero-note">
                     <span class="check-icon">✓</span>
-                    Modern technology. Professional laboratory care.
+                    Professional diagnostics. Patient-focused care.
                 </div>
 
             </div>
 
-            <!-- Hero image: replace URL with your own laboratory photo -->
+            <!-- Hero laboratory image -->
             <div class="hero-image">
 
                 <img
                     src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=85"
-                    alt="Healthcare professional working in a diagnostic laboratory"
+                    alt="Medical professional in a diagnostic laboratory"
                 >
 
                 <div class="floating-card">
                     <div class="floating-icon">♧</div>
                     <div>
-                        <strong>Professional Care</strong>
-                        <small>Quality-focused diagnostics</small>
+                        <strong>LIAN Laboratory</strong>
+                        <small>Professional Diagnostic Services</small>
                     </div>
                 </div>
 
@@ -999,7 +1005,7 @@
 
             <div class="highlight-item">
                 <span>♧</span>
-                <strong>Experienced Professionals</strong>
+                <strong>Professional Laboratory Team</strong>
             </div>
 
             <div class="highlight-item">
@@ -1013,7 +1019,7 @@
 
 
     <!-- =========================
-         ABOUT SECTION
+         ABOUT LIAN SECTION
     ========================== -->
 
     <section class="section" id="about">
@@ -1024,28 +1030,29 @@
 
                 <img
                     src="https://images.unsplash.com/photo-1581093458791-9d15482442f7?auto=format&fit=crop&w=1000&q=85"
-                    alt="Medical laboratory professional"
+                    alt="Laboratory professional working with medical equipment"
                 >
 
             </div>
 
             <div class="about-content">
 
-                <span class="section-label">About Our Laboratory</span>
+                <span class="section-label">About LIAN</span>
 
                 <h2 class="section-title">
                     Your Trusted Partner in Better Healthcare
                 </h2>
 
                 <p>
-                    At MedCare Lab, we believe that accurate diagnosis
-                    is an important step toward better health.
+                    At LIAN Diagnostic Laboratory, we believe that
+                    accurate diagnosis is an important step toward
+                    better health.
                 </p>
 
                 <p>
-                    Our diagnostic laboratory provides a range of
-                    medical testing services using modern equipment
-                    and quality-focused laboratory processes.
+                    Our laboratory provides a range of diagnostic
+                    testing services using modern equipment and
+                    quality-focused laboratory processes.
                     We are committed to professional service,
                     accuracy, and patient care.
                 </p>
@@ -1054,7 +1061,7 @@
                     <li><span>✓</span> Modern diagnostic technology</li>
                     <li><span>✓</span> Professional laboratory team</li>
                     <li><span>✓</span> Patient-focused service</li>
-                    <li><span>✓</span> Reliable testing procedures</li>
+                    <li><span>✓</span> Quality testing procedures</li>
                 </ul>
 
                 <a href="#contact" class="btn">
@@ -1068,7 +1075,7 @@
 
 
     <!-- =========================
-         LABORATORY SERVICES
+         LABORATORY TEST SERVICES
     ========================== -->
 
     <section class="section services" id="services">
@@ -1080,45 +1087,45 @@
                 <span class="section-label">Our Services</span>
 
                 <h2 class="section-title">
-                    Diagnostic Tests We Offer
+                    Laboratory Tests We Offer
                 </h2>
 
                 <p class="section-description">
-                    Comprehensive laboratory testing to help
-                    healthcare professionals understand your health.
+                    Comprehensive diagnostic testing to support
+                    your health and well-being.
                 </p>
 
             </div>
 
             <div class="services-grid">
 
-                <!-- Service Card 1 -->
+                <!-- Blood Tests -->
                 <div class="service-card">
                     <div class="service-icon">🩸</div>
                     <h3>Blood Tests</h3>
                     <p>
                         Routine blood testing and blood analysis
-                        to support health assessments.
+                        to support general health assessments.
                     </p>
                     <a href="#contact" class="service-link">
                         Book this test →
                     </a>
                 </div>
 
-                <!-- Service Card 2 -->
+                <!-- Biochemistry -->
                 <div class="service-card">
                     <div class="service-icon">🔬</div>
                     <h3>Biochemistry Tests</h3>
                     <p>
-                        Laboratory analysis of substances in blood
-                        to help assess organ function and metabolism.
+                        Laboratory analysis to help assess organ
+                        function and metabolic health.
                     </p>
                     <a href="#contact" class="service-link">
                         Book this test →
                     </a>
                 </div>
 
-                <!-- Service Card 3 -->
+                <!-- Hormones -->
                 <div class="service-card">
                     <div class="service-icon">🧬</div>
                     <h3>Hormone Tests</h3>
@@ -1131,7 +1138,7 @@
                     </a>
                 </div>
 
-                <!-- Service Card 4 -->
+                <!-- Microbiology -->
                 <div class="service-card">
                     <div class="service-icon">🧫</div>
                     <h3>Microbiology</h3>
@@ -1144,7 +1151,7 @@
                     </a>
                 </div>
 
-                <!-- Service Card 5 -->
+                <!-- Urine Analysis -->
                 <div class="service-card">
                     <div class="service-icon">💧</div>
                     <h3>Urine Analysis</h3>
@@ -1157,13 +1164,13 @@
                     </a>
                 </div>
 
-                <!-- Service Card 6 -->
+                <!-- Health Checkups -->
                 <div class="service-card">
                     <div class="service-icon">🩺</div>
                     <h3>Health Checkups</h3>
                     <p>
-                        A selection of laboratory tests designed
-                        to support routine health assessments.
+                        Laboratory test packages designed to
+                        support routine health assessments.
                     </p>
                     <a href="#contact" class="service-link">
                         Book this test →
@@ -1177,7 +1184,7 @@
 
 
     <!-- =========================
-         WHY CHOOSE US SECTION
+         WHY CHOOSE LIAN SECTION
     ========================== -->
 
     <section class="section" id="benefits">
@@ -1195,7 +1202,7 @@
 
             <div class="benefits-content">
 
-                <span class="section-label">Why Choose MedCare</span>
+                <span class="section-label">Why Choose LIAN</span>
 
                 <h2 class="section-title">
                     Quality Diagnostics You Can Feel Confident About
@@ -1214,8 +1221,8 @@
                     <div>
                         <h3>Modern Technology</h3>
                         <p>
-                            Diagnostic equipment and laboratory
-                            methods designed to support reliable testing.
+                            Laboratory equipment and methods
+                            designed to support reliable testing.
                         </p>
                     </div>
 
@@ -1266,12 +1273,14 @@
         <div class="container">
 
             <h2>
-                Take the First Step Toward Better Health
+                Your Health Matters.
+                Start with LIAN.
             </h2>
 
             <p>
                 Need a laboratory test?
-                Our team is ready to help you with your diagnostic needs.
+                Contact LIAN Diagnostic Laboratory and
+                let our team help you with your testing needs.
             </p>
 
             <a href="#contact" class="btn">
@@ -1296,12 +1305,13 @@
                 <span class="section-label">Get In Touch</span>
 
                 <h2 class="section-title">
-                    Contact Our Laboratory
+                    Contact LIAN Laboratory
                 </h2>
 
                 <p class="section-description">
-                    Have questions about our tests or services?
-                    Contact our team and we will be happy to help.
+                    Have questions about our laboratory tests
+                    or services? Contact our team. We will be
+                    happy to help.
                 </p>
 
                 <div class="contact-details">
@@ -1331,8 +1341,8 @@
                         <div class="service-icon">✉</div>
                         <div>
                             <h3>Email Address</h3>
-                            <a href="mailto:info@yourlaboratory.com">
-                                info@yourlaboratory.com
+                            <a href="mailto:info@lianlab.com">
+                                info@lianlab.com
                             </a>
                         </div>
                     </div>
@@ -1351,17 +1361,16 @@
             </div>
 
 
-            <!-- Contact Form -->
+            <!-- Contact / Appointment Form -->
             <div class="contact-form">
 
                 <h3>Request a Test Appointment</h3>
 
                 <p>
-                    Send us your contact information and
-                    the test you are interested in.
+                    Complete the form to contact our laboratory team.
                 </p>
 
-                <form action="mailto:info@yourlaboratory.com"
+                <form action="mailto:info@lianlab.com"
                       method="post"
                       enctype="text/plain">
 
@@ -1446,7 +1455,7 @@
 
                 <a href="#home" class="logo">
                     <div class="logo-icon">✚</div>
-                    MedCare<span>Lab</span>
+                    LIAN<span>.</span>
                 </a>
 
                 <p>
@@ -1454,13 +1463,13 @@
                 </p>
 
                 <p>
-                    Quality care starts with accurate testing.
+                    Your health is our priority.
                 </p>
 
             </div>
 
             <div class="footer-bottom">
-                © 2026 MedCare Lab. All Rights Reserved.
+                © 2026 LIAN Diagnostic Laboratory. All Rights Reserved.
             </div>
 
         </div>
@@ -1469,4 +1478,3 @@
 
 </body>
 </html>
-
