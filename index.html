@@ -1,1 +1,1472 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MedCare Diagnostics | Diagnostic Laboratory</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+           1. GLOBAL STYLES
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #ffffff;
+            color: #19313c;
+            line-height: 1.6;
+        }
+
+        :root {
+            --primary: #087f8c;
+            --primary-dark: #056570;
+            --navy: #153440;
+            --text: #647780;
+            --light: #f2f9fa;
+            --white: #ffffff;
+            --border: #e4edef;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, textarea {
+            font: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            color: var(--navy);
+        }
+
+        .section-description {
+            color: var(--text);
+            max-width: 570px;
+            margin-top: 18px;
+            font-size: 16px;
+        }
+
+        /* =========================
+           2. HEADER / NAVIGATION
+        ========================= */
+
+        header {
+            background: rgba(255,255,255,0.96);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -1px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: white;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #63747c;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            background: var(--primary);
+            color: white;
+            padding: 14px 23px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            border: 1px solid var(--primary);
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(8,127,140,0.18);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--navy);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* CSS-only mobile navigation */
+        .mobile-menu {
+            display: none;
+            position: relative;
+        }
+
+        .mobile-menu summary {
+            list-style: none;
+            cursor: pointer;
+            font-size: 27px;
+            color: var(--navy);
+        }
+
+        .mobile-menu summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .mobile-menu ul {
+            position: absolute;
+            top: 45px;
+            right: 0;
+            width: 210px;
+            padding: 18px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(20,50,60,0.12);
+            list-style: none;
+        }
+
+        .mobile-menu li {
+            padding: 10px;
+        }
+
+        .mobile-menu a {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* =========================
+           3. HERO SECTION
+        ========================= */
+
+        .hero {
+            background:
+                radial-gradient(circle at 85% 30%, #d9f2f0 0, transparent 28%),
+                linear-gradient(120deg, #f3fafb, #ffffff);
+            padding: 95px 0 100px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e2f4f3;
+            color: var(--primary-dark);
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(42px, 5vw, 65px);
+            line-height: 1.12;
+            letter-spacing: -3px;
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text {
+            max-width: 510px;
+            color: var(--text);
+            font-size: 17px;
+            margin: 25px 0 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 35px;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .check-icon {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        /* Hero visual / laboratory image */
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 470px;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: 0 25px 60px rgba(20,60,70,0.14);
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: 25px;
+            left: -30px;
+            background: white;
+            padding: 19px 23px;
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(20,50,60,0.12);
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .floating-icon {
+            background: #e1f5f2;
+            color: var(--primary);
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+
+        .floating-card strong {
+            display: block;
+            font-size: 14px;
+            color: var(--navy);
+        }
+
+        .floating-card small {
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        /* =========================
+           4. TRUST / HIGHLIGHTS BAR
+        ========================= */
+
+        .highlights {
+            padding: 28px 0;
+            background: var(--navy);
+            color: white;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+        }
+
+        .highlight-item span {
+            font-size: 25px;
+        }
+
+        .highlight-item strong {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           5. ABOUT SECTION
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 75px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .about-content p {
+            color: var(--text);
+            margin: 20px 0;
+            font-size: 15px;
+        }
+
+        .about-list {
+            list-style: none;
+            margin: 25px 0 30px;
+        }
+
+        .about-list li {
+            margin: 14px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .about-list li span {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* =========================
+           6. SERVICES / FEATURES
+        ========================= */
+
+        .services {
+            background: var(--light);
+        }
+
+        .services-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .services-heading .section-description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e8f0f1;
+            border-radius: 15px;
+            padding: 32px;
+            transition: 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(15,70,80,0.09);
+            border-color: #b7dedd;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e5f5f3;
+            color: var(--primary);
+            font-size: 26px;
+            margin-bottom: 23px;
+        }
+
+        .service-card h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            margin-bottom: 12px;
+            color: var(--navy);
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .service-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .service-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* =========================
+           7. WHY CHOOSE US
+        ========================= */
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .benefits-image img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: #e6f5f3;
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .benefit-item h3 {
+            color: var(--navy);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .benefit-item p {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* =========================
+           8. CALL TO ACTION
+        ========================= */
+
+        .cta-section {
+            padding: 75px 0;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            color: #d8f0ef;
+            margin: 17px auto 28px;
+            max-width: 550px;
+            font-size: 15px;
+        }
+
+        .cta-section .btn {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        .cta-section .btn:hover {
+            background: #eaf8f7;
+            transform: translateY(-3px);
+        }
+
+        /* =========================
+           9. CONTACT SECTION
+        ========================= */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .contact-details {
+            margin-top: 35px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item .service-icon {
+            flex-shrink: 0;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .contact-item h3 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary);
+        }
+
+        .contact-form {
+            background: #f6fafb;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 35px;
+        }
+
+        .contact-form h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 23px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .contact-form > p {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--navy);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dce7e9;
+            border-radius: 8px;
+            background: white;
+            outline: none;
+            color: var(--navy);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(8,127,140,0.08);
+        }
+
+        .form-group textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+            cursor: pointer;
+            justify-content: center;
+        }
+
+        /* =========================
+           10. FOOTER
+        ========================= */
+
+        footer {
+            background: #112d37;
+            color: white;
+            padding: 45px 0 22px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-bottom: 28px;
+        }
+
+        footer .logo {
+            color: white;
+        }
+
+        .footer-content p {
+            font-size: 13px;
+            color: #a9bbc0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34505a;
+            padding-top: 20px;
+            color: #a9bbc0;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* =========================
+           11. RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .hero-content {
+                gap: 35px;
+            }
+
+            .hero-image img {
+                height: 400px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid,
+            .benefits-grid {
+                gap: 35px;
+            }
+
+            .contact-grid {
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .navbar {
+                height: 72px;
+            }
+
+            .nav-links,
+            .navbar > .btn {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero {
+                padding: 65px 0 75px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-text {
+                font-size: 15px;
+            }
+
+            .hero-image img {
+                height: 350px;
+            }
+
+            .floating-card {
+                left: 12px;
+                bottom: 15px;
+            }
+
+            .highlight-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .highlight-item {
+                justify-content: flex-start;
+                max-width: 250px;
+                margin: auto;
+                width: 100%;
+            }
+
+            .about-grid,
+            .benefits-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-image img,
+            .benefits-image img {
+                height: 320px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 25px 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .hero-image img {
+                height: 290px;
+            }
+
+            .service-card {
+                padding: 25px;
+            }
+        }
+
+        /* Accessibility: respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER / NAVIGATION
+    ========================== -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                <div class="logo-icon">✚</div>
+                MedCare<span>Lab</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Tests</a></li>
+                <li><a href="#benefits">Why Choose Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#contact" class="btn">Book a Test ↗</a>
+
+            <!-- CSS-only mobile dropdown menu -->
+            <details class="mobile-menu">
+                <summary aria-label="Open navigation menu">☰</summary>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Tests</a></li>
+                    <li><a href="#benefits">Why Choose Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </details>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="container hero-content">
+
+            <div class="hero-info">
+
+                <div class="hero-badge">
+                    ✦ YOUR HEALTH, OUR PRIORITY
+                </div>
+
+                <h1>
+                    Accurate Results.
+                    <span>Better Health.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Your health deserves the best care.
+                    Get reliable diagnostic testing, professional
+                    laboratory services, and results you can trust.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn">
+                        Book Your Test →
+                    </a>
+
+                    <a href="#services" class="btn btn-outline">
+                        Explore Our Tests
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="check-icon">✓</span>
+                    Modern technology. Professional laboratory care.
+                </div>
+
+            </div>
+
+            <!-- Hero image: replace URL with your own laboratory photo -->
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=85"
+                    alt="Healthcare professional working in a diagnostic laboratory"
+                >
+
+                <div class="floating-card">
+                    <div class="floating-icon">♧</div>
+                    <div>
+                        <strong>Professional Care</strong>
+                        <small>Quality-focused diagnostics</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         TRUST HIGHLIGHTS
+    ========================== -->
+
+    <section class="highlights">
+
+        <div class="container highlight-grid">
+
+            <div class="highlight-item">
+                <span>✚</span>
+                <strong>Modern Laboratory Equipment</strong>
+            </div>
+
+            <div class="highlight-item">
+                <span>♧</span>
+                <strong>Experienced Professionals</strong>
+            </div>
+
+            <div class="highlight-item">
+                <span>✓</span>
+                <strong>Quality-Focused Testing</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT SECTION
+    ========================== -->
+
+    <section class="section" id="about">
+
+        <div class="container about-grid">
+
+            <div class="about-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1581093458791-9d15482442f7?auto=format&fit=crop&w=1000&q=85"
+                    alt="Medical laboratory professional"
+                >
+
+            </div>
+
+            <div class="about-content">
+
+                <span class="section-label">About Our Laboratory</span>
+
+                <h2 class="section-title">
+                    Your Trusted Partner in Better Healthcare
+                </h2>
+
+                <p>
+                    At MedCare Lab, we believe that accurate diagnosis
+                    is an important step toward better health.
+                </p>
+
+                <p>
+                    Our diagnostic laboratory provides a range of
+                    medical testing services using modern equipment
+                    and quality-focused laboratory processes.
+                    We are committed to professional service,
+                    accuracy, and patient care.
+                </p>
+
+                <ul class="about-list">
+                    <li><span>✓</span> Modern diagnostic technology</li>
+                    <li><span>✓</span> Professional laboratory team</li>
+                    <li><span>✓</span> Patient-focused service</li>
+                    <li><span>✓</span> Reliable testing procedures</li>
+                </ul>
+
+                <a href="#contact" class="btn">
+                    Contact Our Team →
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         LABORATORY SERVICES
+    ========================== -->
+
+    <section class="section services" id="services">
+
+        <div class="container">
+
+            <div class="services-heading">
+
+                <span class="section-label">Our Services</span>
+
+                <h2 class="section-title">
+                    Diagnostic Tests We Offer
+                </h2>
+
+                <p class="section-description">
+                    Comprehensive laboratory testing to help
+                    healthcare professionals understand your health.
+                </p>
+
+            </div>
+
+            <div class="services-grid">
+
+                <!-- Service Card 1 -->
+                <div class="service-card">
+                    <div class="service-icon">🩸</div>
+                    <h3>Blood Tests</h3>
+                    <p>
+                        Routine blood testing and blood analysis
+                        to support health assessments.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Book this test →
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>Biochemistry Tests</h3>
+                    <p>
+                        Laboratory analysis of substances in blood
+                        to help assess organ function and metabolism.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Book this test →
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card">
+                    <div class="service-icon">🧬</div>
+                    <h3>Hormone Tests</h3>
+                    <p>
+                        Hormone testing to support the evaluation
+                        of different hormonal conditions.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Book this test →
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card">
+                    <div class="service-icon">🧫</div>
+                    <h3>Microbiology</h3>
+                    <p>
+                        Laboratory examination to help identify
+                        microorganisms in clinical samples.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Book this test →
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card">
+                    <div class="service-icon">💧</div>
+                    <h3>Urine Analysis</h3>
+                    <p>
+                        Urine testing to support the assessment
+                        of urinary and general health.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Book this test →
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card">
+                    <div class="service-icon">🩺</div>
+                    <h3>Health Checkups</h3>
+                    <p>
+                        A selection of laboratory tests designed
+                        to support routine health assessments.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Book this test →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         WHY CHOOSE US SECTION
+    ========================== -->
+
+    <section class="section" id="benefits">
+
+        <div class="container benefits-grid">
+
+            <div class="benefits-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=85"
+                    alt="Scientist performing diagnostic laboratory testing"
+                >
+
+            </div>
+
+            <div class="benefits-content">
+
+                <span class="section-label">Why Choose MedCare</span>
+
+                <h2 class="section-title">
+                    Quality Diagnostics You Can Feel Confident About
+                </h2>
+
+                <p class="section-description">
+                    We combine professional expertise, modern
+                    technology, and patient-centered service.
+                </p>
+
+                <!-- Benefit 1 -->
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">🔬</div>
+
+                    <div>
+                        <h3>Modern Technology</h3>
+                        <p>
+                            Diagnostic equipment and laboratory
+                            methods designed to support reliable testing.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">👩‍⚕️</div>
+
+                    <div>
+                        <h3>Professional Team</h3>
+                        <p>
+                            Dedicated laboratory professionals
+                            focused on quality and patient care.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="benefit-item">
+
+                    <div class="benefit-icon">🛡️</div>
+
+                    <div>
+                        <h3>Patient Privacy</h3>
+                        <p>
+                            Respectful handling of patient
+                            information and laboratory processes.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         CALL TO ACTION SECTION
+    ========================== -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <h2>
+                Take the First Step Toward Better Health
+            </h2>
+
+            <p>
+                Need a laboratory test?
+                Our team is ready to help you with your diagnostic needs.
+            </p>
+
+            <a href="#contact" class="btn">
+                Schedule Your Test →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT SECTION
+    ========================== -->
+
+    <section class="section" id="contact">
+
+        <div class="container contact-grid">
+
+            <div class="contact-info">
+
+                <span class="section-label">Get In Touch</span>
+
+                <h2 class="section-title">
+                    Contact Our Laboratory
+                </h2>
+
+                <p class="section-description">
+                    Have questions about our tests or services?
+                    Contact our team and we will be happy to help.
+                </p>
+
+                <div class="contact-details">
+
+                    <!-- Address -->
+                    <div class="contact-item">
+                        <div class="service-icon">📍</div>
+                        <div>
+                            <h3>Our Location</h3>
+                            <p>Your Laboratory Address, Your City</p>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="contact-item">
+                        <div class="service-icon">📞</div>
+                        <div>
+                            <h3>Phone Number</h3>
+                            <a href="tel:+10000000000">
+                                +1 000 000 0000
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="contact-item">
+                        <div class="service-icon">✉</div>
+                        <div>
+                            <h3>Email Address</h3>
+                            <a href="mailto:info@yourlaboratory.com">
+                                info@yourlaboratory.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="contact-item">
+                        <div class="service-icon">◷</div>
+                        <div>
+                            <h3>Working Hours</h3>
+                            <p>Monday – Saturday: 08:00 – 18:00</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+
+                <h3>Request a Test Appointment</h3>
+
+                <p>
+                    Send us your contact information and
+                    the test you are interested in.
+                </p>
+
+                <form action="mailto:info@yourlaboratory.com"
+                      method="post"
+                      enctype="text/plain">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="Name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="Email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="Phone"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="test">Select a Test</label>
+
+                        <select id="test" name="Test">
+                            <option value="">Choose a test</option>
+                            <option>Blood Tests</option>
+                            <option>Biochemistry Tests</option>
+                            <option>Hormone Tests</option>
+                            <option>Microbiology</option>
+                            <option>Urine Analysis</option>
+                            <option>Health Checkups</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea
+                            id="message"
+                            name="Message"
+                            placeholder="How can we help you?"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Send Appointment Request →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <a href="#home" class="logo">
+                    <div class="logo-icon">✚</div>
+                    MedCare<span>Lab</span>
+                </a>
+
+                <p>
+                    Professional diagnostics. Better healthcare.
+                </p>
+
+                <p>
+                    Quality care starts with accurate testing.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 MedCare Lab. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+
